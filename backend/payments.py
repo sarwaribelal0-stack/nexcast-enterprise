@@ -4,8 +4,8 @@ from datetime import datetime
 from database import add_usdt_balance
 
 NOWPAYMENTS_API_KEY = os.getenv("NOWPAYMENTS_API_KEY", "HNHFTRV-ZJH40KK-GYMXM8Q-1KTKC8T")
-IPN_CALLBACK_URL = os.getenv("IPN_CALLBACK_URL", "https://nowpayments.io")
-
+IPN_SECRET_KEY = os.getenv("IPN_SECRET_KEY", "1TFOWgh3+agLL19KK91j+ZxxNb9BZ2VHx")
+IPN_CALLBACK_URL = os.getenv("IPN_CALLBACK_URL", "https://" + "nexcast-enterprise" + ".onrender.com" + "/api/webhook/nowpayments")
 PRICING_PLANS = {
     "starter": {"name": "Creator Starter (50 Credits)", "price_usdt": 29.0, "credits": 50.0},
     "pro": {"name": "Pro AI Studio (200 Credits)", "price_usdt": 79.0, "credits": 200.0},
