@@ -1,269 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexCast Enterprise | Global AI Media & Ad Distribution</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: #020617; color: #f8fafc; min-height: 100vh; padding: 24px; display: flex; flex-direction: column; align-items: center; }
-        .container { width: 100%; max-width: 1220px; }
-        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #1e293b; margin-bottom: 24px; flex-wrap: wrap; gap: 14px; }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .logo { width: 44px; height: 44px; background: linear-gradient(135deg, #2563eb, #06b6d4); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35); }
-        .badge { background: rgba(6, 182, 212, 0.15); color: #22d3ee; font-size: 11px; padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(6, 182, 212, 0.3); text-transform: uppercase; margin-left: 6px; font-weight: 700; }
-        .wallet-panel { display: flex; align-items: center; gap: 12px; background: #0f172a; padding: 10px 18px; border-radius: 14px; border: 1px solid #1e293b; }
-        .balance-val { color: #34d399; font-weight: 800; font-size: 15px; }
-        .auth-banner { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 18px 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-        .input-field { background: #020617; border: 1px solid #334155; color: white; padding: 10px 14px; border-radius: 10px; font-size: 13px; outline: none; }
-        .input-field:focus { border-color: #22d3ee; }
-        .btn-primary { background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
-        .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
-        @media (max-width: 768px) { .plans-grid { grid-template-columns: 1fr; } }
-        .plan-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 18px; display: flex; justify-content: space-between; align-items: center; }
-        .btn-buy { background: #10b981; color: #020617; border: none; padding: 8px 14px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; }
-        .main-grid { display: grid; grid-template-columns: 1fr 2.2fr; gap: 24px; }
-        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
-        .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-        .upload-zone { border: 2px dashed #334155; border-radius: 14px; padding: 26px; text-align: center; cursor: pointer; background: #020617; display: block; transition: 0.2s; }
-        .upload-zone:hover { border-color: #22d3ee; }
-        textarea { width: 100%; background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; color: white; font-size: 13px; resize: none; outline: none; }
-        .ai-box { background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .platforms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-        @media (max-width: 650px) { .platforms { grid-template-columns: repeat(3, 1fr); } }
-        .plat-item input { display: none; }
-        .plat-box { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 6px; text-align: center; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .plat-item input:checked + .plat-box { border-color: #22d3ee; background: rgba(6, 182, 212, 0.14); transform: translateY(-2px); }
-        .plat-box svg { width: 24px; height: 24px; }
-        .plat-name { font-size: 11px; font-weight: 600; color: #e2e8f0; }
-        .connect-drawer { background: #020617; border: 1px solid #22d3ee; border-radius: 12px; padding: 14px; display: none; flex-direction: column; gap: 10px; }
-        .btn-launch { width: 100%; background: linear-gradient(90deg, #2563eb, #06b6d4); border: none; color: white; font-size: 16px; font-weight: 800; padding: 16px; border-radius: 14px; cursor: pointer; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3); }
-        .logs-card { margin-top: 24px; background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 20px; display: none; }
-        .logs-box { background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; font-family: monospace; font-size: 12px; margin-top: 10px; line-height: 1.8; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexCast Enterprise | Global AI Video Repurposing & 20-Network SaaS</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 24px; font-weight: 800; background: linear-gradient(90deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .badge { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .hero { text-align: center; padding: 48px 16px 32px; }
+    .hero h1 { font-size: 40px; margin: 0 0 12px; line-height: 1.2; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 24px; font-size: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    input, textarea { width: 100%; background: #020617; border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 10px; margin-top: 8px; font-size: 14px; }
+    button { background: linear-gradient(90deg, var(--primary), var(--accent)); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.2s; }
+    button:hover { opacity: 0.9; transform: translateY(-1px); }
+    .networks { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; margin-top: 14px; }
+    .net-item { background: #020617; border: 1px solid var(--border); padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; cursor: pointer; }
+    .net-item.active { border-color: var(--accent); background: rgba(6,182,212,0.12); }
+    .net-link-btn { font-size: 11px; color: #38bdf8; text-decoration: underline; cursor: pointer; }
+    .logs { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-height: 110px; font-family: monospace; font-size: 13px; margin-top: 16px; }
+    .plan-card { background: #020617; border: 1px solid var(--border); border-radius: 14px; padding: 22px; text-align: center; }
+    .plan-price { font-size: 32px; font-weight: 800; color: #38bdf8; margin: 10px 0; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 50; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 440px; width: 92%; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="brand">
-                <div class="logo">N</div>
-                <div>
-                    <h1 style="font-size: 21px;">NexCast <span class="badge">Enterprise SaaS</span></h1>
-                    <p style="font-size: 12px; color: #94a3b8;">Global AI Media Repurposing & Multi-Channel Distribution</p>
-                </div>
-            </div>
-            <div class="wallet-panel">
-                <span style="font-size: 13px; color: #cbd5e1;">USDT Balance:</span>
-                <span id="balanceDisplay" class="balance-val">0.00 USDT</span>
-            </div>
-        </header>
+  <div class="container">
+    <header>
+      <div class="logo">NEXCAST ENTERPRISE AI</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span class="badge">LIVE PRODUCTION ENGINE</span>
+        <div style="font-size:14px;">USDT Balance: <strong id="balanceDisplay" style="color:#34d399;">0.00</strong> USDT</div>
+      </div>
+    </header>
 
-        <div class="auth-banner">
-            <div>
-                <strong style="color: #22d3ee; font-size: 14px;">Enterprise Client Portal & Affiliate Program</strong>
-                <p id="accountStatus" style="font-size: 12px; color: #94a3b8; margin-top: 2px;">Sign in with your business email to unlock 10.00 USDT free trial credits</p>
-            </div>
-            <div style="display: flex; gap: 8px;">
-                <input type="email" id="emailInput" class="input-field" style="width: 250px;" placeholder="Enter business email...">
-                <button class="btn-primary" onclick="authenticateUser()">Sign In / Activate</button>
-            </div>
+    <section class="hero">
+      <h1>1 Video &rarr; AI 9:16 Vertical + 20 Global Networks</h1>
+      <p>Upload any horizontal video. Our real FFmpeg AI engine crops it to 9:16 Shorts/Reels and broadcasts simultaneously across 20 social platforms.</p>
+    </section>
+
+    <div class="card">
+      <h3 style="margin-top:0;">1. Account &amp; Viral Affiliate Hub (30% Instant USDT Commission)</h3>
+      <div class="grid-2">
+        <div>
+          <label>Your Email Address</label>
+          <input type="email" id="userEmail" placeholder="creator@domain.com" />
+          <button onclick="loginUser()" style="margin-top:12px;width:100%;">Activate Account &amp; Load Channels</button>
         </div>
-
-        <div class="plans-grid">
-            <div class="plan-card">
-                <div>
-                    <div style="font-size: 13px; font-weight: 700;">Creator Starter</div>
-                    <div style="font-size: 11px; color: #94a3b8;">50 Broadcast Credits</div>
-                </div>
-                <button class="btn-buy" onclick="purchasePlan('starter')">29 USDT</button>
-            </div>
-            <div class="plan-card" style="border-color: #22d3ee;">
-                <div>
-                    <div style="font-size: 13px; font-weight: 700; color: #22d3ee;">Pro AI Studio</div>
-                    <div style="font-size: 11px; color: #94a3b8;">200 Credits + AI Viral Clips</div>
-                </div>
-                <button class="btn-buy" onclick="purchasePlan('pro')">79 USDT</button>
-            </div>
-            <div class="plan-card">
-                <div>
-                    <div style="font-size: 13px; font-weight: 700;">Global Agency</div>
-                    <div style="font-size: 11px; color: #94a3b8;">1000 Credits + All 20 Networks</div>
-                </div>
-                <button class="btn-buy" onclick="purchasePlan('enterprise')">299 USDT</button>
-            </div>
+        <div>
+          <label>Your Global Affiliate Referral Link</label>
+          <input type="text" id="refLink" readonly value="Sign in to generate your 30% USDT referral link" />
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;">Share this link worldwide. Earn 30% USDT credit automatically every time your referrals top up.</p>
         </div>
-
-        <div class="main-grid">
-            <div class="card">
-                <h2 style="font-size: 16px;">1. Upload Master Media</h2>
-                <label class="upload-zone">
-                    <div style="font-size: 26px; color: #22d3ee;">▲</div>
-                    <div style="font-size: 13px; font-weight: 600; margin-top: 6px;">Select Video or Creative Asset</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 4px;">4K MP4, MOV, JPG, PNG</div>
-                    <input type="file" id="mediaInput" style="display: none;" onchange="document.getElementById('fileLabel').textContent = '✔ Loaded: ' + this.files[0].name">
-                </label>
-                <p id="fileLabel" style="font-size: 12px; color: #34d399; text-align: center;"></p>
-
-                <label class="ai-box">
-                    <input type="checkbox" id="aiClipCheck" style="width: 16px; height: 16px;">
-                    <div>
-                        <div style="font-size: 12px; font-weight: 700; color: #c4b5fd;">AI Viral Clips & Auto-Subtitles (+3 USDT)</div>
-                        <div style="font-size: 10px; color: #94a3b8;">Auto-crop 9:16 vertical & generate English captions</div>
-                    </div>
-                </label>
-
-                <textarea id="captionInput" rows="3" placeholder="Enter video title, ad copy, or destination link..."></textarea>
-            </div>
-
-            <div class="card" style="justify-content: space-between;">
-                <div style="display: flex; flex-direction: column; gap: 14px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <h2 style="font-size: 16px;">2. Connected Networks (2.00 USDT / Broadcast)</h2>
-                            <p style="font-size: 12px; color: #94a3b8;">Click any network icon to link your real channel or API token</p>
-                        </div>
-                        <button onclick="document.querySelectorAll('.plat-cb').forEach(c => c.checked = !c.checked)" style="background: #1e293b; color: #22d3ee; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;">Select All</button>
-                    </div>
-
-                    <div id="connectDrawer" class="connect-drawer">
-                        <strong id="drawerTitle" style="color: #22d3ee; font-size: 13px;">Connect Channel</strong>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px;">
-                            <input type="text" id="targetInput" class="input-field" placeholder="Channel ID / @Username / URL">
-                            <input type="text" id="tokenInput" class="input-field" placeholder="Bot Token / OAuth Key (Optional)">
-                            <button class="btn-buy" onclick="saveChannelConnection()">Save</button>
-                        </div>
-                    </div>
-
-                    <div id="platformsGrid" class="platforms"></div>
-                </div>
-
-                <button id="launchBtn" class="btn-launch" onclick="executeBroadcast()">Launch Global Broadcast</button>
-            </div>
-        </div>
-
-        <div id="logsCard" class="logs-card">
-            <h3 style="font-size: 14px;">Live Enterprise Dispatch & Billing Report:</h3>
-            <div id="logsBox" class="logs-box"></div>
-        </div>
+      </div>
     </div>
 
-    <script>
-        let activeUser = "";
-        let selectedNetwork = "";
+    <div class="card">
+      <h3 style="margin-top:0;">2. Connect &amp; Select Target Networks (20 Real Endpoints)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Click a network card to select for broadcast, or click <strong>Link API</strong> to attach your Telegram Bot, YouTube Token, or Webhook URL.</p>
+      <div class="networks" id="networksGrid"></div>
+    </div>
 
-        const networks = [
-            { name: 'YouTube', svg: '<svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>' },
-            { name: 'Instagram', svg: '<svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8 0 3.2 0 3.6-.1 4.8-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12c0-3.2 0-3.6.1-4.8.1-3.2 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>' },
-            { name: 'TikTok', svg: '<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M19.6 6.6A4.8 4.8 0 0 1 15.8 2h-3.4v13.6a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 0 1-2.9-2.9 2.9 2.9 0 0 1 2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 0 0-.9-.1A6.3 6.3 0 0 0 3.2 15.5 6.3 6.3 0 0 0 9.5 21.8a6.3 6.3 0 0 0 6.3-6.3V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.3 0-.7-.1-1-.3z"/></svg>' },
-            { name: 'Facebook', svg: '<svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>' },
-            { name: 'Telegram', svg: '<svg viewBox="0 0 24 24" fill="#26A5E4"><path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.5-5c.2-.2-.1-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9l11.4-4.4c.5-.2 1 .1.9.9z"/></svg>' },
-            { name: 'X', svg: '<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>' },
-            { name: 'Google Ads', svg: '<svg viewBox="0 0 24 24" fill="#4285F4"><path d="M12.2 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C17 3.4 14.8 2.4 12.2 2.4a9.6 9.6 0 1 0 0 19.2c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6h-9z"/></svg>' },
-            { name: 'LinkedIn', svg: '<svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.2A1.8 1.8 0 1 1 8.3 6.5a1.8 1.8 0 0 1-1.8 1.7zM19 19h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3v-9h2.9v1.2h.1a3.2 3.2 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6V19z"/></svg>' },
-            { name: 'Snapchat', svg: '<svg viewBox="0 0 24 24" fill="#FFFC00"><path d="M12 2c-3.5 0-6 2.5-6 6.2 0 .9.2 1.8.3 2.3-.4.2-.9.2-1.3.1-.5-.1-.9.2-.9.7 0 .5.5.9 1.2 1.1.4.1.6.3.5.7-.4 1.3-1.6 2.6-3.4 3.1-.4.1-.6.5-.5.9.2.6 1.2.9 2.5 1.1.3.1.5.5.6 1 .1.5.5.7 1 .6.7-.1 1.6-.2 2.6.1 1.1.4 2.1.9 3.4.9s2.3-.5 3.4-.9c1-.3 1.9-.2 2.6-.1.5.1.9-.1 1-.6.1-.5.3-.9.6-1 1.3-.2 2.3-.5 2.5-1.1.1-.4-.1-.8-.5-.9-1.8-.5-3-1.8-3.4-3.1-.1-.4.1-.6.5-.7.7-.2 1.2-.6 1.2-1.1 0-.5-.4-.8-.9-.7-.4.1-.9.1-1.3-.1.1-.5.3-1.4.3-2.3C18 4.5 15.5 2 12 2z"/></svg>' },
-            { name: 'Pinterest', svg: '<svg viewBox="0 0 24 24" fill="#E60023"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-1-.2-2.5 0-3.6l1.4-5.9s-.4-.7-.4-1.8c0-1.7 1-2.9 2.2-2.9 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4-.3 1.2.6 2.2 1.8 2.2 2.1 0 3.8-2.2 3.8-5.5 0-2.9-2.1-4.9-5-4.9-3.4 0-5.4 2.6-5.4 5.2 0 1 .4 2.1.9 2.7.1.1.1.2.1.3l-.3 1.4c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.6 0-3.8 2.7-7.2 7.9-7.2 4.1 0 7.4 3 7.4 6.9 0 4.1-2.6 7.5-6.2 7.5-1.2 0-2.4-.6-2.8-1.4l-.8 2.9c-.3 1.1-1 2.4-1.5 3.2A12 12 0 1 0 12 0z"/></svg>' },
-            { name: 'Reddit', svg: '<svg viewBox="0 0 24 24" fill="#FF4500"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.1 13.8c0 .2.1.4.1.6 0 3-3.5 5.4-7.8 5.4s-7.8-2.4-7.8-5.4c0-.2 0-.4.1-.6a1.8 1.8 0 0 1-.8-1.5 1.8 1.8 0 0 1 3-1.3c1.5-1.1 3.6-1.8 5.9-1.9l1.1-5.2a.4.4 0 0 1 .5-.3l3.6.8a1.3 1.3 0 1 1-.1.8l-3.2-.7-.9 4.4c2.3.1 4.3.8 5.8 1.9a1.8 1.8 0 0 1 3 1.3c0 .6-.3 1.2-.8 1.5z"/></svg>' },
-            { name: 'WhatsApp', svg: '<svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 0a12 12 0 0 0-10.4 18L0 24l6.2-1.6A12 12 0 1 0 12 0zm6.9 16.9c-.3.8-1.7 1.6-2.4 1.7-.6.1-1.4.1-2.3-.1-.5-.2-1.2-.4-2.1-.8-3.7-1.6-6.1-5.3-6.3-5.6-.2-.2-1.5-2-1.5-3.8s.9-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6.3.8 1 2.5 1.1 2.7.1.2.2.4 0 .7-.1.3-.2.4-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.2.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.7 1.3.4.2.7.3.8.5.1.2.1 1-.2 1.8z"/></svg>' },
-            { name: 'Threads', svg: '<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12.2 2C6.5 2 2 6.3 2 12s4.5 10 10.2 10c4.8 0 8.5-2.8 9.6-7.2h-2.5c-.9 2.9-3.6 4.8-7.1 4.8-4.3 0-7.7-3.3-7.7-7.6s3.4-7.6 7.7-7.6c3.8 0 6.8 2.4 7.5 6.1h-4.7c-.4-1.6-1.7-2.6-3.3-2.6-2.1 0-3.7 1.7-3.7 4.1s1.6 4.1 3.7 4.1c1.8 0 3.1-1.1 3.5-2.8h5.1c.1-.5.1-1 .1-1.5C22.4 6.2 17.9 2 12.2 2z"/></svg>' },
-            { name: 'Twitch', svg: '<svg viewBox="0 0 24 24" fill="#9146FF"><path d="M2.1 0 0 4.3v16.5h5.6V24h3.2l3.2-3.2h4.8L24 13.6V0H2.1zm19.7 12.5-3.7 3.7h-5.9l-3.2 3.2v-3.2H4.3V2.1h17.5v10.4zM17.5 6.4h-2.1v6.4h2.1V6.4zm-5.8 0H9.6v6.4h2.1V6.4z"/></svg>' },
-            { name: 'Discord', svg: '<svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3a13.6 13.6 0 0 0-.6 1.3 18.3 18.3 0 0 0-5.6 0A13.6 13.6 0 0 0 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 -.3 13.5.1 17.9a19.9 19.9 0 0 0 6 3 14.3 14.3 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 .9 14.3 14.3 0 0 0 1.3 2.1 19.9 19.9 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.5zM8 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>' },
-            { name: 'Vimeo', svg: '<svg viewBox="0 0 24 24" fill="#1AB7EA"><path d="M22.9 7.2c-.1 2.2-1.6 5.2-4.6 9-3 3.9-5.6 5.9-7.7 5.9-1.3 0-2.4-1.2-3.3-3.6l-1.8-6.6c-.7-2.4-1.4-3.6-2.2-3.6-.2 0-.8.4-1.8 1.1L0 7.9c1.2-1 2.3-2 3.5-3 1.5-1.3 2.7-2 3.5-2.1 1.8-.2 3 1.1 3.4 3.8.5 2.9.8 4.7 1 5.4.5 2.4 1.1 3.6 1.8 3.6.5 0 1.3-.8 2.3-2.4 1-1.6 1.6-2.8 1.6-3.6.1-1.4-.4-2.1-1.6-2.1-.6 0-1.2.1-1.8.4 1.2-3.9 3.5-5.8 6.9-5.7 2.5.1 3.7 1.7 3.3 5z"/></svg>' },
-            { name: 'Tumblr', svg: '<svg viewBox="0 0 24 24" fill="#60A5FA"><path d="M14.6 24c-3.7 0-6.4-1.9-6.4-6.4v-7.2H4.9V6.5c3.7-1 5.2-4.1 5.4-6.5h3.8v6h4.4v4.4h-4.4v6.3c0 1.9.9 2.5 2.5 2.5h2.2V24h-4.2z"/></svg>' },
-            { name: 'Medium', svg: '<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M13.5 12a6.8 6.8 0 1 1-13.5 0 6.8 6.8 0 0 1 13.5 0zm7.4 0c0 3.5-1.5 6.4-3.4 6.4s-3.4-2.9-3.4-6.4 1.5-6.4 3.4-6.4 3.4 2.9 3.4 6.4zm3.1 0c0 3.2-.5 5.7-1.2 5.7s-1.2-2.5-1.2-5.7.5-5.7 1.2-5.7 1.2 2.5 1.2 5.7z"/></svg>' },
-            { name: 'Spotify Ads', svg: '<svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0a12 12 0 1 0 12 12A12 12 0 0 0 12 0zm5.5 17.3c-.2.3-.7.5-1 .2-2.8-1.7-6.3-2.1-10.5-1.1-.4.1-.8-.2-.9-.6-.1-.4.2-.8.6-.9 4.6-1 8.5-.6 11.6 1.3.3.2.4.7.2 1.1zm1.5-3.3c-.3.4-.8.6-1.3.3-3.2-2-8.1-2.5-11.9-1.4-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 4.4-1.3 9.8-.7 13.4 1.5.4.3.6.9.3 1.3zm.1-3.4C15.3 8.3 9 8.1 5.3 9.2c-.6.2-1.2-.2-1.4-.7-.2-.6.2-1.2.7-1.4 4.2-1.3 11.2-1 15.6 1.6.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4z"/></svg>' },
-            { name: 'Amazon Ads', svg: '<svg viewBox="0 0 24 24" fill="#FF9900"><path d="M15.9 17.6c-2.5 1.8-6.1 2.8-9.2 2.8-4.3 0-8.2-1.6-11.1-4.2-.2-.2 0-.5.2-.3 3.2 1.9 7.1 3 11.2 3 2.8 0 5.8-.6 8.6-1.8.4-.2.8.3.3.5zm1.1-1.2c-.3-.4-2.1-.2-2.9-.1-.2 0-.3-.2-.1-.3 1.4-1 3.7-.7 4-.4.3.4-.1 2.8-1.5 3.9-.2.2-.4.1-.3-.1.3-.8 1.1-2.6.8-3zM14.3 10V7.2c0-2.2-1.6-3.7-4.2-3.7-2.2 0-4.1.9-4.6 3.1-.1.3.1.4.3.4l2.1.2c.2 0 .4-.2.4-.4.2-.9.9-1.4 1.9-1.4 1.1 0 1.7.7 1.7 1.8v.8c-1.8.2-4.1.3-5.7 1.1-1.5.8-2.3 2-2.3 3.6 0 2.3 1.5 3.5 3.4 3.5 1.6 0 2.6-.4 3.8-1.6.4.6.6.9 1.3 1.5.2.1.4.1.5 0l1.4-1.2c.2-.1.1-.4 0-.5-.5-.6-.7-1-.7-2.4zm-2.4 1.6c0 1.4-.9 2.4-2.2 2.4-.9 0-1.5-.6-1.5-1.6 0-1.4 1.2-1.8 3.7-2v1.2z"/></svg>' }
-        ];
+    <div class="card">
+      <h3 style="margin-top:0;">3. AI Video Studio &amp; Simultaneous Global Broadcast</h3>
+      <div class="grid-2">
+        <div>
+          <label>Select Video or Media File (MP4, MOV, JPG, PNG)</label>
+          <input type="file" id="mediaFile" accept="video/*,image/*" />
+          <label style="display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer;">
+            <input type="checkbox" id="aiClipCheck" checked style="width:auto;margin:0;" />
+            <span><strong>Enable Real FFmpeg AI 9:16 Vertical Crop</strong> (+3.00 USDT)</span>
+          </label>
+        </div>
+        <div>
+          <label>Global Post Title &amp; Caption</label>
+          <textarea id="postCaption" rows="3" placeholder="Write your viral hook, hashtags, and description..."></textarea>
+          <button onclick="executeBroadcast()" style="margin-top:12px;width:100%;background:linear-gradient(90deg,#10b981,#06b6d4);">Launch Real AI Crop &amp; 20-Network Broadcast</button>
+        </div>
+      </div>
+      <div class="logs" id="logsBox">System Ready. Sign in, link at least one network, and launch your broadcast.</div>
+    </div>
 
-        const grid = document.getElementById('platformsGrid');
-        networks.forEach(n => {
-            grid.innerHTML += `
-                <label class="plat-item" onclick="openDrawer('${n.name}')">
-                    <input type="checkbox" class="plat-cb" value="${n.name}">
-                    <div class="plat-box">
-                        ${n.svg}
-                        <span class="plat-name">${n.name}</span>
-                    </div>
-                </label>
-            `;
-        });
+    <div class="card">
+      <h3 style="margin-top:0;text-align:center;">4. Instant Crypto Top-Up (USDT TRC20 / BEP20 / ERC20)</h3>
+      <div class="grid-3">
+        <div class="plan-card">
+          <div>Starter Creator</div>
+          <div class="plan-price">29 USDT</div>
+          <p style="font-size:13px;color:var(--muted);">35.00 USDT Broadcast Credits<br/>Real AI 9:16 FFmpeg Processing</p>
+          <button onclick="buyPlan('starter')" style="width:100%;">Pay 29 USDT</button>
+        </div>
+        <div class="plan-card" style="border-color:var(--accent);">
+          <div>Pro Agency</div>
+          <div class="plan-price">79 USDT</div>
+          <p style="font-size:13px;color:var(--muted);">100.00 USDT Broadcast Credits<br/>Priority Multi-Network Dispatch</p>
+          <button onclick="buyPlan('pro')" style="width:100%;">Pay 79 USDT</button>
+        </div>
+        <div class="plan-card">
+          <div>Enterprise Scale</div>
+          <div class="plan-price">299 USDT</div>
+          <p style="font-size:13px;color:var(--muted);">420.00 USDT Broadcast Credits<br/>Unlimited 20-Channel Automation</p>
+          <button onclick="buyPlan('enterprise')" style="width:100%;">Pay 299 USDT</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        async function authenticateUser() {
-            const email = document.getElementById('emailInput').value.trim();
-            if (!email) return alert("Please enter your business email.");
-            const fd = new FormData();
-            fd.append("email", email);
-            const res = await fetch("/api/auth", { method: "POST", body: fd });
-            const data = await res.json();
-            activeUser = data.user.email;
-            document.getElementById('balanceDisplay').textContent = data.user.balance_usdt.toFixed(2) + " USDT";
-            document.getElementById('accountStatus').innerHTML = `Active: <strong>${activeUser}</strong> | Affiliate Link: <span style="color:#34d399;">nexcast.ai/?ref=${data.user.referral_code}</span> (30% Instant USDT Commission)`;
-        }
+  <div class="modal" id="connectModal">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-top:0;">Link Network</h3>
+      <p id="modalHint" style="font-size:12px;color:var(--muted);"></p>
+      <input type="text" id="channelTarget" placeholder="Channel ID (@channel) or Webhook URL (https://...)" />
+      <input type="text" id="channelToken" placeholder="Bot Token / OAuth Access Token (if required)" />
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button onclick="saveChannel()" style="flex:1;">Save Connection</button>
+        <button onclick="closeModal()" style="background:#334155;">Cancel</button>
+      </div>
+    </div>
+  </div>
 
-        async function purchasePlan(planId) {
-            if (!activeUser) return alert("Please activate your account with email first.");
-            const fd = new FormData();
-            fd.append("email", activeUser);
-            fd.append("plan_id", planId);
-            const res = await fetch("/api/checkout", { method: "POST", body: fd });
-            const data = await res.json();
-            if (data.payment_url) {
-                window.open(data.payment_url, "_blank");
-            } else {
-                alert(data.message);
-                authenticateUser();
-            }
-        }
+  <script>
+    const PLATFORMS = [
+      "telegram", "youtube", "tiktok", "instagram", "facebook",
+      "x_twitter", "linkedin", "pinterest", "threads", "reddit",
+      "discord", "slack", "twitch", "vimeo", "rumble",
+      "dailymotion", "snapchat", "vk", "ok_ru", "webhook"
+    ];
+    let selectedPlatforms = new Set(["telegram", "youtube"]);
+    let activeModalPlatform = "";
 
-        function openDrawer(networkName) {
-            selectedNetwork = networkName;
-            document.getElementById('connectDrawer').style.display = 'flex';
-            document.getElementById('drawerTitle').textContent = `Connect Real ${networkName} Account`;
-        }
+    function renderNetworks() {
+      const grid = document.getElementById("networksGrid");
+      grid.innerHTML = "";
+      PLATFORMS.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "net-item" + (selectedPlatforms.has(p) ? " active" : "");
+        div.innerHTML = `<span>${p.toUpperCase()}</span><span class="net-link-btn" onclick="openConnectModal(event, '${p}')">Link API</span>`;
+        div.onclick = () => {
+          if (selectedPlatforms.has(p)) selectedPlatforms.delete(p);
+          else selectedPlatforms.add(p);
+          renderNetworks();
+        };
+        grid.appendChild(div);
+      });
+    }
 
-        async function saveChannelConnection() {
-            if (!activeUser) return alert("Sign in with your email first.");
-            const target = document.getElementById('targetInput').value.trim();
-            const token = document.getElementById('tokenInput').value.trim();
-            if (!target) return alert("Enter your channel username or URL.");
-            const fd = new FormData();
-            fd.append("email", activeUser);
-            fd.append("platform", selectedNetwork);
-            fd.append("target", target);
-            fd.append("token", token);
-            await fetch("/api/connect-channel", { method: "POST", body: fd });
-            alert(`✔ ${selectedNetwork} connected to ${target}`);
-        }
+    function openConnectModal(e, plat) {
+      e.stopPropagation();
+      activeModalPlatform = plat;
+      document.getElementById("modalTitle").textContent = "Connect " + plat.toUpperCase();
+      document.getElementById("modalHint").textContent = plat === "telegram"
+        ? "Enter your Telegram Channel (@username) and Bot Token."
+        : plat === "youtube"
+        ? "Enter your Channel Name and YouTube OAuth Access Token."
+        : "Enter your Webhook / Automation Bridge URL (https://...) and optional API Token.";
+      document.getElementById("connectModal").style.display = "flex";
+    }
 
-        async function executeBroadcast() {
-            if (!activeUser) return alert("Sign in with your business email first.");
-            const fileInput = document.getElementById('mediaInput');
-            const selected = Array.from(document.querySelectorAll('.plat-cb:checked')).map(c => c.value);
-            if (fileInput.files.length === 0 || selected.length === 0) return alert("Select a media file and at least one network.");
+    function closeModal() {
+      document.getElementById("connectModal").style.display = "none";
+    }
 
-            const logsCard = document.getElementById('logsCard');
-            const logsBox = document.getElementById('logsBox');
-            logsCard.style.display = 'block';
-            logsBox.innerHTML = `<div style="color:#22d3ee;">[NEXCAST CLOUD] Processing media & verifying USDT wallet...</div>`;
+    async function loginUser() {
+      const email = document.getElementById("userEmail").value.trim();
+      if (!email) return alert("Enter your email first.");
+      const params = new URLSearchParams(window.location.search);
+      const fd = new FormData();
+      fd.append("email", email);
+      if (params.get("ref")) fd.append("ref", params.get("ref"));
+      const res = await fetch("/api/auth", { method: "POST", body: fd });
+      const data = await res.json();
+      document.getElementById("balanceDisplay").textContent = Number(data.user.balance_usdt).toFixed(2);
+      document.getElementById("refLink").value = window.location.origin + "/?ref=" + data.user.referral_code;
+      document.getElementById("logsBox").innerHTML = `<div style="color:#34d399;">Authenticated: ${data.user.email} | Connected Channels: ${data.connected_channels.length}</div>`;
+    }
 
-            const fd = new FormData();
-            fd.append("email", activeUser);
-            fd.append("media", fileInput.files[0]);
-            fd.append("caption", document.getElementById('captionInput').value);
-            fd.append("platforms", selected.join(","));
-            fd.append("ai_clip", document.getElementById('aiClipCheck').checked);
+    async function saveChannel() {
+      const email = document.getElementById("userEmail").value.trim();
+      if (!email) return alert("Sign in with your email first.");
+      const fd = new FormData();
+      fd.append("email", email);
+      fd.append("platform", activeModalPlatform);
+      fd.append("target", document.getElementById("channelTarget").value.trim());
+      fd.append("token", document.getElementById("channelToken").value.trim());
+      const res = await fetch("/api/connect-channel", { method: "POST", body: fd });
+      const data = await res.json();
+      closeModal();
+      document.getElementById("logsBox").innerHTML += `<div style="color:#38bdf8;">Linked ${data.platform.toUpperCase()} &rarr; ${data.target}</div>`;
+    }
 
-            const res = await fetch("/api/broadcast", { method: "POST", body: fd });
-            const data = await res.json();
-            if (!res.ok) {
-                logsBox.innerHTML += `<div style="color:#f87171;">✖ [BILLING] ${data.detail}</div>`;
-                return;
-            }
-            document.getElementById('balanceDisplay').textContent = data.new_balance.toFixed(2) + " USDT";
-            logsBox.innerHTML += `<div style="color:#fbbf24;">💰 [BILLED] ${data.charged_usdt.toFixed(2)} USDT deducted. New Balance: ${data.new_balance.toFixed(2)} USDT</div>`;
-            for (const [net, status] of Object.entries(data.dispatch_report)) {
-                logsBox.innerHTML += `<div style="color:#34d399;">✔ [${net}] -> ${status}</div>`;
-            }
-        }
-    </script>
+    async function buyPlan(planId) {
+      const email = document.getElementById("userEmail").value.trim();
+      if (!email) return alert("Enter your email first to receive USDT credits.");
+      const fd = new FormData();
+      fd.append("email", email);
+      fd.append("plan_id", planId);
+      document.getElementById("logsBox").innerHTML = `<div style="color:#fbbf24;">Generating live USDT invoice...</div>`;
+      const res = await fetch("/api/checkout", { method: "POST", body: fd });
+      const data = await res.json();
+      if (data.invoice_url) window.open(data.invoice_url, "_blank");
+      else document.getElementById("logsBox").innerHTML = `<div style="color:#f87171;">${JSON.stringify(data)}</div>`;
+    }
+
+    async function executeBroadcast() {
+      const email = document.getElementById("userEmail").value.trim();
+      const fileInput = document.getElementById("mediaFile");
+      if (!email) return alert("Sign in with your email first.");
+      if (!fileInput.files.length) return alert("Select a video or image file first.");
+      const logsBox = document.getElementById("logsBox");
+      logsBox.innerHTML = `<div style="color:#38bdf8;">Uploading &amp; running real FFmpeg AI processing + 20-network dispatch...</div>`;
+      const fd = new FormData();
+      fd.append("email", email);
+      fd.append("media", fileInput.files[0]);
+      fd.append("caption", document.getElementById("postCaption").value);
+      fd.append("platforms", Array.from(selectedPlatforms).join(","));
+      fd.append("ai_clip", document.getElementById("aiClipCheck").checked);
+      const res = await fetch("/api/broadcast", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        logsBox.innerHTML = `<div style="color:#f87171;">Error: ${data.detail}</div>`;
+        return;
+      }
+      document.getElementById("balanceDisplay").textContent = Number(data.new_balance).toFixed(2);
+      logsBox.innerHTML = `<div style="color:#fbbf24;">[BILLED ${data.charged_usdt} USDT] Broadcast Report:</div>`;
+      for (const [net, status] of Object.entries(data.dispatch_report)) {
+        logsBox.innerHTML += `<div style="color:#34d399;">&bull; ${net.toUpperCase()}: ${status}</div>`;
+      }
+      if (data.processed_video_url) {
+        logsBox.innerHTML += `<div style="margin-top:12px;"><a href="${data.processed_video_url}" download target="_blank" style="background:#10b981;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Download Processed 9:16 Vertical Video</a></div>`;
+      }
+    }
+
+    renderNetworks();
+  </script>
 </body>
 </html>
