@@ -3,252 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexCast Enterprise | Global AI Video Repurposing & 20-Network SaaS</title>
+  <title>CloseAI Enterprise | Autonomous 24/7 AI Sales Agent SaaS</title>
   <style>
-    :root {
-      --bg: #070b14;
-      --card: #0f172a;
-      --border: #1e293b;
-      --primary: #3b82f6;
-      --accent: #06b6d4;
-      --success: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
-    .logo { font-size: 24px; font-weight: 800; background: linear-gradient(90deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .badge { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid #10b981; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .hero { text-align: center; padding: 48px 16px 32px; }
-    .hero h1 { font-size: 40px; margin: 0 0 12px; line-height: 1.2; }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 24px; font-size: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    input, textarea { width: 100%; background: #020617; border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 10px; margin-top: 8px; font-size: 14px; }
-    button { background: linear-gradient(90deg, var(--primary), var(--accent)); color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 14px; transition: 0.2s; }
-    button:hover { opacity: 0.9; transform: translateY(-1px); }
-    .networks { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; margin-top: 14px; }
-    .net-item { background: #020617; border: 1px solid var(--border); padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; cursor: pointer; }
-    .net-item.active { border-color: var(--accent); background: rgba(6,182,212,0.12); }
-    .net-link-btn { font-size: 11px; color: #38bdf8; text-decoration: underline; cursor: pointer; }
-    .logs { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-height: 110px; font-family: monospace; font-size: 13px; margin-top: 16px; }
-    .plan-card { background: #020617; border: 1px solid var(--border); border-radius: 14px; padding: 22px; text-align: center; }
-    .plan-price { font-size: 32px; font-weight: 800; color: #38bdf8; margin: 10px 0; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 50; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; max-width: 440px; width: 92%; }
+    :root { --bg:#050811; --panel:#0c1322; --border:#1e293b; --accent:#2563eb; --cyan:#06b6d4; --green:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+    .brand { font-size:22px; font-weight:800; letter-spacing:-0.5px; background:linear-gradient(90deg,#60a5fa,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .pill { background:rgba(16,185,129,0.14); color:#34d399; border:1px solid #10b981; padding:5px 14px; border-radius:99px; font-size:12px; font-weight:700; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:24px; margin-top:22px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    label { font-size:13px; color:var(--muted); font-weight:600; display:block; margin-top:12px; }
+    input, textarea, select { width:100%; background:#030712; border:1px solid var(--border); color:#fff; padding:12px 14px; border-radius:10px; margin-top:6px; font-size:14px; }
+    button { background:linear-gradient(90deg,var(--accent),var(--cyan)); color:#fff; border:none; padding:12px 20px; border-radius:10px; font-weight:700; cursor:pointer; font-size:14px; margin-top:14px; width:100%; }
+    button:hover { opacity:0.92; }
+    .agent-row { display:flex; justify-content:space-between; align-items:center; background:#030712; border:1px solid var(--border); padding:14px; border-radius:12px; margin-top:10px; flex-wrap:wrap; gap:10px; }
+    .plan { background:#030712; border:1px solid var(--border); border-radius:14px; padding:22px; text-align:center; }
+    .price { font-size:34px; font-weight:800; color:#38bdf8; margin:10px 0; }
+    /* Public Customer Chat UI */
+    .chat-box { max-width:680px; margin:30px auto; background:var(--panel); border:1px solid var(--border); border-radius:18px; overflow:hidden; }
+    .chat-head { background:#030712; padding:18px 22px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    .chat-msgs { height:380px; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:12px; }
+    .msg { padding:12px 16px; border-radius:14px; max-width:82%; font-size:14px; line-height:1.5; }
+    .msg.bot { background:#1e293b; align-self:flex-start; }
+    .msg.user { background:var(--accent); align-self:flex-end; }
+    .chat-input { display:flex; gap:10px; padding:14px; background:#030712; border-top:1px solid var(--border); }
+    .chat-input input { margin:0; }
+    .chat-input button { margin:0; width:auto; padding:0 22px; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap" id="merchantView">
     <header>
-      <div class="logo">NEXCAST ENTERPRISE AI</div>
+      <div class="brand">CLOSEAI ENTERPRISE</div>
       <div style="display:flex;align-items:center;gap:14px;">
-        <span class="badge">LIVE PRODUCTION ENGINE</span>
-        <div style="font-size:14px;">USDT Balance: <strong id="balanceDisplay" style="color:#34d399;">0.00</strong> USDT</div>
+        <span class="pill" id="planBadge">Plan: Free Trial</span>
+        <span style="font-size:14px;">AI Replies Left: <strong id="quotaVal" style="color:#38bdf8;">20</strong></span>
       </div>
     </header>
 
-    <section class="hero">
-      <h1>1 Video &rarr; AI 9:16 Vertical + 20 Global Networks</h1>
-      <p>Upload any horizontal video. Our real FFmpeg AI engine crops it to 9:16 Shorts/Reels and broadcasts simultaneously across 20 social platforms.</p>
-    </section>
-
     <div class="card">
-      <h3 style="margin-top:0;">1. Account &amp; Viral Affiliate Hub (30% Instant USDT Commission)</h3>
+      <h3 style="margin:0;">1. Merchant Account &amp; Live AI Brain Connection</h3>
+      <p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Enter your business email and your OpenAI (<code>sk-...</code>) or Groq (<code>gsk_...</code>) API key to power real-time AI responses.</p>
       <div class="grid-2">
         <div>
-          <label>Your Email Address</label>
-          <input type="email" id="userEmail" placeholder="creator@domain.com" />
-          <button onclick="loginUser()" style="margin-top:12px;width:100%;">Activate Account &amp; Load Channels</button>
+          <label>Business Email</label>
+          <input type="email" id="mEmail" placeholder="founder@company.com" />
         </div>
         <div>
-          <label>Your Global Affiliate Referral Link</label>
-          <input type="text" id="refLink" readonly value="Sign in to generate your 30% USDT referral link" />
-          <p style="font-size:12px;color:var(--muted);margin-top:8px;">Share this link worldwide. Earn 30% USDT credit automatically every time your referrals top up.</p>
+          <label>AI Engine Key (Groq Free Key or OpenAI Key)</label>
+          <input type="password" id="mKey" placeholder="gsk_... or sk-..." />
         </div>
+      </div>
+      <button onclick="loginMerchant()">Activate Dashboard &amp; Sync AI Key</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0;">2. Train New AI Sales Closer</h3>
+        <label>Company / Store Name</label>
+        <input type="text" id="bName" placeholder="e.g., Nova Watches Store" />
+        <label>Sales Personality</label>
+        <select id="bTone">
+          <option value="Persuasive & Friendly Sales Closer">Persuasive &amp; Friendly Sales Closer</option>
+          <option value="Executive B2B Consultant">Executive B2B Consultant</option>
+          <option value="Fast Customer Support Specialist">Fast Customer Support Specialist</option>
+        </select>
+        <label>Products, Prices, Shipping &amp; FAQ (AI Knowledge Base)</label>
+        <textarea id="bKnowledge" rows="5" placeholder="Paste your exact product list, prices in USDT/USD, delivery rules, and discount offers here..."></textarea>
+        <button onclick="buildAgent()" style="background:linear-gradient(90deg,#10b981,#059669);">Deploy Live AI Sales Agent</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0;">3. Your Active AI Agents (Live Customer Links)</h3>
+        <p style="color:var(--muted);font-size:13px;margin:6px 0 12px;">Share these links in your Instagram bio, Telegram, or website so customers chat and buy 24/7.</p>
+        <div id="agentsList"><div style="color:var(--muted);font-size:13px;">Sign in above to view or deploy your AI Sales Agents.</div></div>
       </div>
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0;">2. Connect &amp; Select Target Networks (20 Real Endpoints)</h3>
-      <p style="font-size:13px;color:var(--muted);margin-top:0;">Click a network card to select for broadcast, or click <strong>Link API</strong> to attach your Telegram Bot, YouTube Token, or Webhook URL.</p>
-      <div class="networks" id="networksGrid"></div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;">3. AI Video Studio &amp; Simultaneous Global Broadcast</h3>
-      <div class="grid-2">
-        <div>
-          <label>Select Video or Media File (MP4, MOV, JPG, PNG)</label>
-          <input type="file" id="mediaFile" accept="video/*,image/*" />
-          <label style="display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer;">
-            <input type="checkbox" id="aiClipCheck" checked style="width:auto;margin:0;" />
-            <span><strong>Enable Real FFmpeg AI 9:16 Vertical Crop</strong> (+3.00 USDT)</span>
-          </label>
+      <h3 style="margin:0;text-align:center;">4. Scale Your AI Workforce (Instant USDT Billing)</h3>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="plan">
+          <div>Growth Business</div>
+          <div class="price">49 USDT</div>
+          <p style="color:var(--muted);font-size:13px;">2,000 Real AI Customer Replies<br/>Unlimited Sales Agents</p>
+          <button onclick="buyUsdtPlan('growth')">Subscribe 49 USDT</button>
         </div>
-        <div>
-          <label>Global Post Title &amp; Caption</label>
-          <textarea id="postCaption" rows="3" placeholder="Write your viral hook, hashtags, and description..."></textarea>
-          <button onclick="executeBroadcast()" style="margin-top:12px;width:100%;background:linear-gradient(90deg,#10b981,#06b6d4);">Launch Real AI Crop &amp; 20-Network Broadcast</button>
+        <div class="plan" style="border-color:var(--cyan);">
+          <div>Scale Agency</div>
+          <div class="price">99 USDT</div>
+          <p style="color:var(--muted);font-size:13px;">6,000 Real AI Customer Replies<br/>Priority Low-Latency Engine</p>
+          <button onclick="buyUsdtPlan('scale')">Subscribe 99 USDT</button>
         </div>
-      </div>
-      <div class="logs" id="logsBox">System Ready. Sign in, link at least one network, and launch your broadcast.</div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;text-align:center;">4. Instant Crypto Top-Up (USDT TRC20 / BEP20 / ERC20)</h3>
-      <div class="grid-3">
-        <div class="plan-card">
-          <div>Starter Creator</div>
-          <div class="plan-price">29 USDT</div>
-          <p style="font-size:13px;color:var(--muted);">35.00 USDT Broadcast Credits<br/>Real AI 9:16 FFmpeg Processing</p>
-          <button onclick="buyPlan('starter')" style="width:100%;">Pay 29 USDT</button>
-        </div>
-        <div class="plan-card" style="border-color:var(--accent);">
-          <div>Pro Agency</div>
-          <div class="plan-price">79 USDT</div>
-          <p style="font-size:13px;color:var(--muted);">100.00 USDT Broadcast Credits<br/>Priority Multi-Network Dispatch</p>
-          <button onclick="buyPlan('pro')" style="width:100%;">Pay 79 USDT</button>
-        </div>
-        <div class="plan-card">
-          <div>Enterprise Scale</div>
-          <div class="plan-price">299 USDT</div>
-          <p style="font-size:13px;color:var(--muted);">420.00 USDT Broadcast Credits<br/>Unlimited 20-Channel Automation</p>
-          <button onclick="buyPlan('enterprise')" style="width:100%;">Pay 299 USDT</button>
+        <div class="plan">
+          <div>Enterprise Global</div>
+          <div class="price">249 USDT</div>
+          <p style="color:var(--muted);font-size:13px;">25,000 Real AI Customer Replies<br/>24/7 Dedicated Infrastructure</p>
+          <button onclick="buyUsdtPlan('enterprise')">Subscribe 249 USDT</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="modal" id="connectModal">
-    <div class="modal-box">
-      <h3 id="modalTitle" style="margin-top:0;">Link Network</h3>
-      <p id="modalHint" style="font-size:12px;color:var(--muted);"></p>
-      <input type="text" id="channelTarget" placeholder="Channel ID (@channel) or Webhook URL (https://...)" />
-      <input type="text" id="channelToken" placeholder="Bot Token / OAuth Access Token (if required)" />
-      <div style="display:flex;gap:10px;margin-top:16px;">
-        <button onclick="saveChannel()" style="flex:1;">Save Connection</button>
-        <button onclick="closeModal()" style="background:#334155;">Cancel</button>
+  <!-- Public Customer Chat Interface (Opens automatically when ?bot=ID is in URL) -->
+  <div class="wrap" id="customerView" style="display:none;">
+    <div class="chat-box">
+      <div class="chat-head">
+        <div>
+          <strong id="chatBizName" style="font-size:17px;">Loading Store...</strong>
+          <div style="font-size:12px;color:#34d399;">&bull; AI Sales Assistant Online</div>
+        </div>
+        <span class="pill">24/7 Instant Reply</span>
+      </div>
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="msg bot">Hello! Welcome to our store. Ask me anything about our products, prices, or how to order!</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="custInput" placeholder="Ask about products, prices, shipping..." onkeypress="if(event.key==='Enter') sendCustomerMsg()" />
+        <button onclick="sendCustomerMsg()">Send</button>
       </div>
     </div>
   </div>
 
   <script>
-    const PLATFORMS = [
-      "telegram", "youtube", "tiktok", "instagram", "facebook",
-      "x_twitter", "linkedin", "pinterest", "threads", "reddit",
-      "discord", "slack", "twitch", "vimeo", "rumble",
-      "dailymotion", "snapchat", "vk", "ok_ru", "webhook"
-    ];
-    let selectedPlatforms = new Set(["telegram", "youtube"]);
-    let activeModalPlatform = "";
+    const urlParams = new URLSearchParams(window.location.search);
+    const activeBotId = urlParams.get("bot");
 
-    function renderNetworks() {
-      const grid = document.getElementById("networksGrid");
-      grid.innerHTML = "";
-      PLATFORMS.forEach(p => {
-        const div = document.createElement("div");
-        div.className = "net-item" + (selectedPlatforms.has(p) ? " active" : "");
-        div.innerHTML = `<span>${p.toUpperCase()}</span><span class="net-link-btn" onclick="openConnectModal(event, '${p}')">Link API</span>`;
-        div.onclick = () => {
-          if (selectedPlatforms.has(p)) selectedPlatforms.delete(p);
-          else selectedPlatforms.add(p);
-          renderNetworks();
-        };
-        grid.appendChild(div);
+    if (activeBotId) {
+      document.getElementById("merchantView").style.display = "none";
+      document.getElementById("customerView").style.display = "block";
+      fetch(`/api/agent/${activeBotId}`).then(r => r.json()).then(d => {
+        document.getElementById("chatBizName").textContent = d.business_name || "AI Sales Assistant";
       });
     }
 
-    function openConnectModal(e, plat) {
-      e.stopPropagation();
-      activeModalPlatform = plat;
-      document.getElementById("modalTitle").textContent = "Connect " + plat.toUpperCase();
-      document.getElementById("modalHint").textContent = plat === "telegram"
-        ? "Enter your Telegram Channel (@username) and Bot Token."
-        : plat === "youtube"
-        ? "Enter your Channel Name and YouTube OAuth Access Token."
-        : "Enter your Webhook / Automation Bridge URL (https://...) and optional API Token.";
-      document.getElementById("connectModal").style.display = "flex";
-    }
-
-    function closeModal() {
-      document.getElementById("connectModal").style.display = "none";
-    }
-
-    async function loginUser() {
-      const email = document.getElementById("userEmail").value.trim();
-      if (!email) return alert("Enter your email first.");
-      const params = new URLSearchParams(window.location.search);
+    async function loginMerchant() {
+      const email = document.getElementById("mEmail").value.trim();
+      if (!email) return alert("Enter your business email.");
       const fd = new FormData();
       fd.append("email", email);
-      if (params.get("ref")) fd.append("ref", params.get("ref"));
-      const res = await fetch("/api/auth", { method: "POST", body: fd });
+      fd.append("openai_key", document.getElementById("mKey").value.trim());
+      const res = await fetch("/api/merchant/login", { method: "POST", body: fd });
       const data = await res.json();
-      document.getElementById("balanceDisplay").textContent = Number(data.user.balance_usdt).toFixed(2);
-      document.getElementById("refLink").value = window.location.origin + "/?ref=" + data.user.referral_code;
-      document.getElementById("logsBox").innerHTML = `<div style="color:#34d399;">Authenticated: ${data.user.email} | Connected Channels: ${data.connected_channels.length}</div>`;
+      document.getElementById("planBadge").textContent = "Plan: " + data.plan;
+      document.getElementById("quotaVal").textContent = data.msgs_left;
+      renderAgents(data.agents);
     }
 
-    async function saveChannel() {
-      const email = document.getElementById("userEmail").value.trim();
-      if (!email) return alert("Sign in with your email first.");
-      const fd = new FormData();
-      fd.append("email", email);
-      fd.append("platform", activeModalPlatform);
-      fd.append("target", document.getElementById("channelTarget").value.trim());
-      fd.append("token", document.getElementById("channelToken").value.trim());
-      const res = await fetch("/api/connect-channel", { method: "POST", body: fd });
-      const data = await res.json();
-      closeModal();
-      document.getElementById("logsBox").innerHTML += `<div style="color:#38bdf8;">Linked ${data.platform.toUpperCase()} &rarr; ${data.target}</div>`;
-    }
-
-    async function buyPlan(planId) {
-      const email = document.getElementById("userEmail").value.trim();
-      if (!email) return alert("Enter your email first to receive USDT credits.");
-      const fd = new FormData();
-      fd.append("email", email);
-      fd.append("plan_id", planId);
-      document.getElementById("logsBox").innerHTML = `<div style="color:#fbbf24;">Generating live USDT invoice...</div>`;
-      const res = await fetch("/api/checkout", { method: "POST", body: fd });
-      const data = await res.json();
-      if (data.invoice_url) window.open(data.invoice_url, "_blank");
-      else document.getElementById("logsBox").innerHTML = `<div style="color:#f87171;">${JSON.stringify(data)}</div>`;
-    }
-
-    async function executeBroadcast() {
-      const email = document.getElementById("userEmail").value.trim();
-      const fileInput = document.getElementById("mediaFile");
-      if (!email) return alert("Sign in with your email first.");
-      if (!fileInput.files.length) return alert("Select a video or image file first.");
-      const logsBox = document.getElementById("logsBox");
-      logsBox.innerHTML = `<div style="color:#38bdf8;">Uploading &amp; running real FFmpeg AI processing + 20-network dispatch...</div>`;
-      const fd = new FormData();
-      fd.append("email", email);
-      fd.append("media", fileInput.files[0]);
-      fd.append("caption", document.getElementById("postCaption").value);
-      fd.append("platforms", Array.from(selectedPlatforms).join(","));
-      fd.append("ai_clip", document.getElementById("aiClipCheck").checked);
-      const res = await fetch("/api/broadcast", { method: "POST", body: fd });
-      const data = await res.json();
-      if (!res.ok) {
-        logsBox.innerHTML = `<div style="color:#f87171;">Error: ${data.detail}</div>`;
+    function renderAgents(list) {
+      const box = document.getElementById("agentsList");
+      if (!list.length) {
+        box.innerHTML = `<div style="color:var(--muted);font-size:13px;">No agents deployed yet. Create your first AI Sales Closer on the left.</div>`;
         return;
       }
-      document.getElementById("balanceDisplay").textContent = Number(data.new_balance).toFixed(2);
-      logsBox.innerHTML = `<div style="color:#fbbf24;">[BILLED ${data.charged_usdt} USDT] Broadcast Report:</div>`;
-      for (const [net, status] of Object.entries(data.dispatch_report)) {
-        logsBox.innerHTML += `<div style="color:#34d399;">&bull; ${net.toUpperCase()}: ${status}</div>`;
-      }
-      if (data.processed_video_url) {
-        logsBox.innerHTML += `<div style="margin-top:12px;"><a href="${data.processed_video_url}" download target="_blank" style="background:#10b981;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block;">Download Processed 9:16 Vertical Video</a></div>`;
-      }
+      box.innerHTML = "";
+      list.forEach(a => {
+        const fullUrl = `${window.location.origin}/?bot=${a.id}`;
+        box.innerHTML += `<div class="agent-row">
+          <div><strong>${a.name}</strong><div style="font-size:12px;color:#38bdf8;">${fullUrl}</div></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:12px;color:var(--muted);">${a.chats} chats</span>
+            <a href="${fullUrl}" target="_blank" style="background:#10b981;color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;">Open Live Chat</a>
+          </div>
+        </div>`;
+      });
     }
 
-    renderNetworks();
+    async function buildAgent() {
+      const email = document.getElementById("mEmail").value.trim();
+      const name = document.getElementById("bName").value.trim();
+      const kb = document.getElementById("bKnowledge").value.trim();
+      if (!email || !name || !kb) return alert("Fill in email, company name, and product knowledge first.");
+      const fd = new FormData();
+      fd.append("email", email);
+      fd.append("business_name", name);
+      fd.append("tone", document.getElementById("bTone").value);
+      fd.append("knowledge_base", kb);
+      const res = await fetch("/api/agent/create", { method: "POST", body: fd });
+      if (res.ok) loginMerchant();
+    }
+
+    async function buyUsdtPlan(plan) {
+      const email = document.getElementById("mEmail").value.trim();
+      if (!email) return alert("Enter your business email first.");
+      const fd = new FormData();
+      fd.append("email", email);
+      fd.append("plan", plan);
+      const res = await fetch("/api/billing/usdt", { method: "POST", body: fd });
+      const data = await res.json();
+      if (data.invoice_url) window.open(data.invoice_url, "_blank");
+      else alert("Set your NOWPAYMENTS_API_KEY in server environment variables to generate live invoices.");
+    }
+
+    async function sendCustomerMsg() {
+      const inp = document.getElementById("custInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const box = document.getElementById("chatMsgs");
+      box.innerHTML += `<div class="msg user">${text}</div>`;
+      inp.value = "";
+      box.scrollTop = box.scrollHeight;
+      const fd = new FormData();
+      fd.append("message", text);
+      const res = await fetch(`/api/chat/${activeBotId}`, { method: "POST", body: fd });
+      const data = await res.json();
+      box.innerHTML += `<div class="msg bot">${res.ok ? data.reply : data.detail}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
   </script>
 </body>
 </html>
