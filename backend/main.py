@@ -101,7 +101,7 @@ def live_customer_chat(agent_id: str, message: str = Form(...)):
         conn.close()
         raise HTTPException(status_code=400, detail="Merchant OpenAI/Groq API Key missing in dashboard.")
 
-    api_url = ("https://" + "groq.com") if merch[0].startswith("gsk_") else ("https://" + "openai.com")
+    api_url = "https://groq.com" if merch[0].startswith("gsk_") else "https://openai.com"
     model_name = "llama-3.3-70b-versatile" if merch[0].startswith("gsk_") else "gpt-4o-mini"
     sys_prompt = f"You are the official AI Sales Closer for '{bot[1]}'. Tone: {bot[3]}. Answer strictly using this business knowledge base and guide the customer to buy:\n\n{bot[2]}"
 
