@@ -6,12 +6,12 @@ import uuid
 import os
 import requests
 
-app = FastAPI(title="SalesAgent AI Enterprise SaaS")
+app = FastAPI(title="CloseAI Enterprise SaaS")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-DB_PATH = "sales_agents_live.db"
-NOWPAYMENTS_API_KEY = os.getenv("NOWPAYMENTS_API_KEY", "YOUR_NOWPAYMENTS_API_KEY")
-IPN_URL = "https://" + "nexcast-enterprise." + "onrender.com" + "/api/webhook/usdt"
+DB_PATH = "closeai_live.db"
+NOWPAYMENTS_API_KEY = os.getenv("NOWPAYMENTS_API_KEY", "")
+IPN_URL = "https://onrender.com"
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -61,7 +61,7 @@ def merchant_login(email: str = Form(...), openai_key: str = Form("")):
     return {"email": row[0], "has_key": bool(row[1]), "balance": row[2], "plan": row[3], "msgs_left": row[4], "agents": bots}
 
 @app.post("/api/agent/create")
-def create_agent(email: str = Form(...), business_name: str = Form(...), knowledge_base: str = Form(...), tone: str = Form("Professional Sales Closer")):
+def create_agent(email: str = Form(...), business_name: str = Form(...), knowledge_base: str = Form(...), tone: str = Form("Persuasive Sales Closer")):
     clean = email.strip().lower()
     agent_id = uuid.uuid4().hex[:10]
     conn = sqlite3.connect(DB_PATH)
@@ -87,7 +87,7 @@ def get_agent_public(agent_id: str):
 def live_customer_chat(agent_id: str, message: str = Form(...)):
     conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
-    c.execute("SELECT owner_email, business_name, knowledge_base, tone, total_chats FROM agents WHERE agent_id=?", (agent_id,))
+    c.execute("SELECT owner_email, business_name, knowledge_base, tone FROM agents WHERE agent_id=?", (agent_id,))
     bot = c.fetchone()
     if not bot:
         conn.close()
@@ -96,26 +96,39 @@ def live_customer_chat(agent_id: str, message: str = Form(...)):
     merch = c.fetchone()
     if not merch or merch[1] <= 0:
         conn.close()
-        raise HTTPException(status_code=402, detail="Merchant message quota reached. Please upgrade USDT plan.")
+        raise HTTPException(status_code=402, detail="Message quota reached. Please upgrade USDT plan.")
     if not merch[0]:
         conn.close()
-        raise HTTPException(status_code=400, detail="Merchant OpenAI/Groq API Key missing in dashboard.")
+        raise HTTPException(status_code=400, detail="AI API Key is missing in your dashboard.")
 
-    api_url = "https://groq.com" if merch[0].startswith("gsk_") else "https://openai.com"
-    model_name = "llama-3.3-70b-versatile" if merch[0].startswith("gsk_") else "gpt-4o-mini"
-    sys_prompt = f"You are the official AI Sales Closer for '{bot[1]}'. Tone: {bot[3]}. Answer strictly using this business knowledge base and guide the customer to buy:\n\n{bot[2]}"
+    key = merch[0].strip()
+    if key.startswith("gsk_"):
+        api_url = "https://groq.com"
+        model_name = "llama-3.3-70b-versatile"
+    else:
+        api_url = "https://openai.com"
+        model_name = "gpt-4o-mini"
+
+    sys_prompt = f"You are the official AI Sales Closer for '{bot[1]}'. Tone: {bot[3]}. Answer clearly and persuasively using only this store info:\n\n{bot[2]}"
 
     try:
-        res = requests.post(
+        resp = requests.post(
             api_url,
-            headers={"Authorization": f"Bearer {merch[0]}", "Content-Type": "application/json"},
+            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             json={"model": model_name, "messages": [{"role": "system", "content": sys_prompt}, {"role": "user", "content": message}]},
             timeout=25
-        ).json()
-        reply = res["choices"][0]["message"]["content"]
+        )
+        data = resp.json()
+        if resp.status_code != 200:
+            err_msg = data.get("error", {}).get("message", resp.text)
+            conn.close()
+            raise HTTPException(status_code=500, detail=f"AI Provider Error: {err_msg}")
+        reply = data["choices"][0]["message"]["content"]
+    except HTTPException:
+        raise
     except Exception as e:
         conn.close()
-        raise HTTPException(status_code=500, detail=f"AI Engine Error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Connection Error: {str(e)}")
 
     c.execute("UPDATE merchants SET msgs_left = msgs_left - 1 WHERE email=?", (bot[0],))
     c.execute("UPDATE agents SET total_chats = total_chats + 1 WHERE agent_id=?", (agent_id,))
@@ -129,16 +142,15 @@ def create_usdt_plan(email: str = Form(...), plan: str = Form(...)):
     if plan not in plans:
         raise HTTPException(status_code=400, detail="Invalid plan")
     price, msgs = plans[plan]
-    inv_url = "https://" + "api.nowpayments.io/v1/invoice"
     payload = {
         "price_amount": price,
         "price_currency": "usd",
         "pay_currency": "usdttrc20",
         "ipn_callback_url": IPN_URL,
         "order_id": f"{email.strip().lower()}|{plan}|{msgs}",
-        "order_description": f"AI Sales Agent {plan.upper()} Plan ({msgs} AI Replies)"
+        "order_description": f"CloseAI {plan.upper()} Plan ({msgs} AI Replies)"
     }
-    r = requests.post(inv_url, headers={"x-api-key": NOWPAYMENTS_API_KEY, "Content-Type": "application/json"}, json=payload, timeout=20).json()
+    r = requests.post("https://nowpayments.io", headers={"x-api-key": NOWPAYMENTS_API_KEY, "Content-Type": "application/json"}, json=payload, timeout=20).json()
     return r
 
 @app.post("/api/webhook/usdt")
